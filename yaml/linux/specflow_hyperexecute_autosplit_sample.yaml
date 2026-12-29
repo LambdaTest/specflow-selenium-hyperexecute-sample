@@ -20,9 +20,6 @@ pre:
  
 cacheKey: '{{ checksum "packages.txt" }}'
 
-post:
-  - cat yaml/linux/specflow_hyperexecute_autosplit_sample.yaml
-
 mergeArtifacts: true
 
 uploadArtefacts:

@@ -27,9 +27,6 @@ pre:
 
 cacheKey: '{{ checksum "packages.txt" }}'
 
-post:
-  - cat yaml/win/specflow_hyperexecute_autosplit_sample.yaml
-
 mergeArtifacts: true
 
 uploadArtefacts:

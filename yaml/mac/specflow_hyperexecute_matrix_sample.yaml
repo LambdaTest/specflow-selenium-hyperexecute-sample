@@ -29,9 +29,6 @@ pre:
 
 cacheKey: '{{ checksum "OnlySpecTest.csproj" }}'
 
-post:
-  - cat yaml/mac/specflow_hyperexecute_matrix_sample.yaml
-
 mergeArtifacts: true
 
 uploadArtefacts:

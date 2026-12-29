@@ -12,7 +12,7 @@ namespace SpecFlowLambdaSample
     {
         private IWebDriver _driver;
         private LambdaTestDriver LTDriver = null;
-        private readonly string test_url = "https://lambdatest.github.io/sample-todo-app/";
+        private readonly string test_url = "https://www.testmuai.com/selenium-playground/todo-app/";
 
         public TodoTest(ScenarioContext ScenarioContext)
         {
@@ -27,6 +27,14 @@ namespace SpecFlowLambdaSample
             
             var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
             wait.Until(d => d.FindElement(By.Name("li1")).Displayed);
+
+            // The page is server-rendered: until React attaches its handlers, clicking
+            // "Add" submits the form natively and reloads the page.
+            var readyWait = new WebDriverWait(_driver, TimeSpan.FromSeconds(20));
+            readyWait.Until(d => (bool)((IJavaScriptExecutor)d).ExecuteScript(
+                "const e = document.getElementsByName('li1')[0];" +
+                "return document.readyState === 'complete' && !!e" +
+                " && Object.keys(e).some(k => k.startsWith('__react'));"));
             Console.WriteLine("Navigated to ToDo app");
         }
 
@@ -47,7 +55,7 @@ namespace SpecFlowLambdaSample
         [Then(@"I should see two items checked")]
         public void ThenIShouldSeeTwoItemsChecked()
         {
-            IList<IWebElement> elems = _driver.FindElements(By.ClassName("ng-not-empty"));
+            IList<IWebElement> elems = _driver.FindElements(By.CssSelector("li.todo-item input:checked"));
             Assert.That(elems.Count, Is.EqualTo(2), "Expected 2 checked items");
             Console.WriteLine("Verified 2 items are checked");
         }
@@ -72,7 +80,7 @@ namespace SpecFlowLambdaSample
             var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(20));
             var lastItem = wait.Until(d =>
             {
-                var items = d.FindElements(By.CssSelector("ul.list-unstyled li span.ng-binding"));
+                var items = d.FindElements(By.CssSelector("li.todo-item span"));
                 if (items.Count == 0) return null;
                 var last = items[items.Count - 1];
                 return last.Text.Trim() == expectedText ? last : null;

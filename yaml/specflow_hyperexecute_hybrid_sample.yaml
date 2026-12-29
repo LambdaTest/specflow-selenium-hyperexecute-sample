@@ -21,15 +21,11 @@ matrix:
 
 pre:
  - dotnet restore
- - dotnet list OnlySpecTest.csproj package > packages.txt
 #  - chmod 777 /tmp/NuGetScratch
 #  - nuget locals all -clear
  - dotnet build -c Release
  
-cacheKey: '{{ checksum "packages.txt" }}'
-
-post:
-  - cat yaml/specflow_hyperexecute_hybrid_sample.yaml
+cacheKey: '{{ checksum "OnlySpecTest.csproj" }}'
 
 mergeArtifacts: true
 
