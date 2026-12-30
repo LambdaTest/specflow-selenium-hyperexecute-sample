@@ -8,7 +8,7 @@ runson: mac
 
 runtime:
   language: dotnet
-  version: "8.0"
+  version: 8
 
 retryOnFailure: true
 maxRetries: 1
@@ -28,9 +28,6 @@ pre:
  - dotnet build -c Release
 
 cacheKey: '{{ checksum "OnlySpecTest.csproj" }}'
-
-post:
-  - cat yaml/mac/specflow_hyperexecute_matrix_sample.yaml
 
 mergeArtifacts: true
 

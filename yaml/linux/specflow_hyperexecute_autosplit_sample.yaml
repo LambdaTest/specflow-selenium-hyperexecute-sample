@@ -10,7 +10,7 @@ autosplit: true
 
 runtime:
   language: dotnet
-  version: "8.0"
+  version: 8
 
 concurrency: 3
 
@@ -18,10 +18,7 @@ pre:
  - dotnet build
  - dotnet --version
  
-cacheKey: '{{ checksum "packages.txt" }}'
-
-post:
-  - cat yaml/linux/specflow_hyperexecute_autosplit_sample.yaml
+cacheKey: '{{ checksum "OnlySpecTest.csproj" }}'
 
 mergeArtifacts: true
 

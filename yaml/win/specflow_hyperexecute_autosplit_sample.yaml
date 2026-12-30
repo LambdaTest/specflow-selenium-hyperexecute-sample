@@ -11,7 +11,7 @@ runson: win
 
 runtime:
   language: dotnet
-  version: "8.0"
+  version: 8
 
 autosplit: true
 
@@ -25,10 +25,7 @@ env:
 pre:
  - dotnet build
 
-cacheKey: '{{ checksum "packages.txt" }}'
-
-post:
-  - cat yaml/win/specflow_hyperexecute_autosplit_sample.yaml
+cacheKey: '{{ checksum "OnlySpecTest.csproj" }}'
 
 mergeArtifacts: true
 
