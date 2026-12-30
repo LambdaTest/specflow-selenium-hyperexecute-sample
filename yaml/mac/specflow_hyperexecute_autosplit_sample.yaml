@@ -8,7 +8,7 @@ runson: mac
 
 runtime:
   language: dotnet
-  version: "8.0"
+  version: 8
 
 autosplit: true
 retryOnFailure: true

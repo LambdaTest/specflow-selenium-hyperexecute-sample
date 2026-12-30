@@ -27,21 +27,22 @@ namespace SpecFlowLambdaSample
             
             var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
             wait.Until(d => d.FindElement(By.Name("li1")).Displayed);
-
-            // The page is server-rendered: until React attaches its handlers, clicking
-            // "Add" submits the form natively and reloads the page.
-            var readyWait = new WebDriverWait(_driver, TimeSpan.FromSeconds(20));
-            readyWait.Until(d => (bool)((IJavaScriptExecutor)d).ExecuteScript(
-                "const e = document.getElementsByName('li1')[0];" +
-                "return document.readyState === 'complete' && !!e" +
-                " && Object.keys(e).some(k => k.startsWith('__react'));"));
             Console.WriteLine("Navigated to ToDo app");
         }
 
         [When(@"I click on the first checkbox")]
         public void WhenIClickOnTheFirstCheckbox()
         {
-            _driver.FindElement(By.Name("li4")).Click();
+            // The page is server-rendered, so li4 is visible before the app handles clicks.
+            // The counter only changes once the app is ready, so click until it does.
+            var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(20));
+            wait.Until(d =>
+            {
+                bool Updated() => d.FindElement(By.XPath("//p[contains(., 'tasks remaining')]")).Text.Contains("4 of 5");
+                if (Updated()) return true;
+                d.FindElement(By.Name("li4")).Click();
+                return Updated();
+            });
             Console.WriteLine("Clicked first checkbox (li4)");
         }
 

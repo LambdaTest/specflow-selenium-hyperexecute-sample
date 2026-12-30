@@ -4,7 +4,7 @@ runson: win
 
 runtime:
   language: dotnet
-  version: "8.0"
+  version: 8
 
 autosplit: true
 maxRetries: 2
@@ -20,7 +20,6 @@ env:
   # Secrets in Vault
 
 pre:
- - nuget locals all -clear
  - dotnet build -c Release
 
 # Dependency caching for Windows
